@@ -1,0 +1,52 @@
+とりあえずインストール
+
+$ ruby -v
+ruby 3.3.6 (2024-11-05 revision 75015d4c1f) [arm64-darwin23]
+$ gem install rails
+$ rails -v
+Rails 8.1.0
+
+新規作成してとりあえず起動してみる。オプションはなしでいいや。
+$ rails new .
+$ bin/dev
+=> Booting Puma
+=> Rails 8.1.0 application starting in development 
+=> Run `bin/rails server --help` for more startup options
+Puma starting in single mode...
+* Puma version: 7.1.0 ("Neon Witch")
+* Ruby version: ruby 3.3.6 (2024-11-05 revision 75015d4c1f) [arm64-darwin23]
+*  Min threads: 3
+*  Max threads: 3
+*  Environment: development
+*          PID: 57849
+* Listening on http://127.0.0.1:3000
+* Listening on http://[::1]:3000
+Use Ctrl-C to stop
+
+とりあえず簡単にそれっぽいページを作成してみるの巻
+$ rails g controller Books
+      create  app/controllers/books_controller.rb
+      invoke  erb
+      create    app/views/books
+      invoke  test_unit
+      create    test/controllers/books_controller_test.rb
+      invoke  helper
+      create    app/helpers/books_helper.rb
+      invoke    test_unit
+$ rails g model Book
+      invoke  active_record
+      create    db/migrate/20251023121749_create_books.rb
+      create    app/models/book.rb
+      invoke    test_unit
+      create      test/models/book_test.rb
+      create      test/fixtures/books.yml
+
+軽くそれっぽいページを作ったら動かしてみる
+$ rails db:migrate
+== 20251023121749 CreateBooks: migrating ======================================
+-- create_table(:books)
+   -> 0.0013s
+== 20251023121749 CreateBooks: migrated (0.0013s) =============================
+$ rails db:seed
+$ bin/dev
+
